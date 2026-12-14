@@ -29,7 +29,21 @@ Les menus de GitHub et Cloudflare changent parfois de nom : si un bouton n'est p
 
 Ensuite, la liste se met à jour toute seule chaque matin vers 6 h.
 
-## 3. Cloudflare : le bot lui-même (15 min)
+## Raccourci : installation automatique par GitHub (remplace les étapes 3 et 4)
+
+Au lieu de tout régler à la main dans Cloudflare, GitHub peut installer le bot pour toi. Il le réinstalle aussi tout seul à chaque mise à jour du code.
+
+1. Dans Cloudflare : **Mon profil → Jetons d'API (API Tokens) → Créer un jeton**, choisis le modèle **« Modifier Cloudflare Workers »** (Edit Cloudflare Workers), puis crée-le et copie-le.
+2. Dans Cloudflare, note ton **Account ID** : il s'affiche sur la page d'accueil de ton compte, colonne de droite, ou dans **Workers & Pages**.
+3. Dans GitHub, dépôt **Valo** : **Settings → Secrets and variables → Actions → New repository secret**, quatre fois :
+   - `CLOUDFLARE_API_TOKEN` : le jeton du point 1 ;
+   - `CLOUDFLARE_ACCOUNT_ID` : l'Account ID ;
+   - `TELEGRAM_TOKEN` : le token de BotFather ;
+   - `WEBHOOK_SECRET` : un long mot de passe inventé, sans espace.
+4. **Actions → Installer le bot sur Cloudflare → Run workflow**. À la fin, le journal affiche l'adresse du bot et « Webhook Telegram : OK ».
+5. Envoie `/start` à ton bot dans Telegram.
+
+## 3. Cloudflare (méthode manuelle) : le bot lui-même (15 min)
 
 1. Crée un compte gratuit sur cloudflare.com (sans carte bancaire).
 2. **Workers & Pages → Create → Create Worker**, nom `valo-bot`, puis **Deploy**.

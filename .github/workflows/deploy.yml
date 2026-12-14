@@ -1,0 +1,69 @@
+name: Installer le bot sur Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker.js", "wrangler.toml", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+      TV_SECRET: ${{ secrets.TV_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Vérifier les secrets
+        id: check
+        run: |
+          manque=""
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TELEGRAM_TOKEN WEBHOOK_SECRET; do
+            [ -z "${!v}" ] && manque="$manque $v"
+          done
+          if [ -n "$manque" ]; then
+            echo "Secrets manquants :$manque. Ajoute-les dans Settings > Secrets and variables > Actions, puis relance."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Stockage KV (création si besoin)
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces"
+          id=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API?per_page=100" | jq -r '.result[]? | select(.title=="valo") | .id' | head -1)
+          if [ -z "$id" ]; then
+            id=$(curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d '{"title":"valo"}' "$API" | jq -r '.result.id')
+            echo "Stockage KV créé."
+          fi
+          [ -z "$id" ] || [ "$id" = "null" ] && { echo "Impossible de créer le stockage KV : vérifie les droits du jeton Cloudflare."; exit 1; }
+          sed -i "s/__KV_ID__/$id/" wrangler.toml
+      - name: Déployer
+        if: steps.check.outputs.ok == 'true'
+        run: npx --yes wrangler@4 deploy
+      - name: Secrets du bot
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          printf '%s' "$TELEGRAM_TOKEN" | npx --yes wrangler@4 secret put TELEGRAM_TOKEN
+          printf '%s' "$WEBHOOK_SECRET" | npx --yes wrangler@4 secret put WEBHOOK_SECRET
+          if [ -n "$TV_SECRET" ]; then printf '%s' "$TV_SECRET" | npx --yes wrangler@4 secret put TV_SECRET; fi
+      - name: Brancher Telegram
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          sub=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain')
+          url="https://valo-bot.$sub.workers.dev"
+          echo "Adresse du bot : $url"
+          sleep 5
+          curl -s "$url/setup?key=$WEBHOOK_SECRET"
+          echo
+          echo "C'est prêt : envoie /start à ton bot dans Telegram."

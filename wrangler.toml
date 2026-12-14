@@ -1,0 +1,15 @@
+# Configuration Cloudflare du bot (déployée par .github/workflows/deploy.yml)
+name = "valo-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+WALLETS_URL = "https://raw.githubusercontent.com/karlgabrielamani/Valo/main/wallets.json"
+
+[[kv_namespaces]]
+binding = "VALO"
+id = "__KV_ID__"
