@@ -3622,8 +3622,15 @@ var OUT_L = 0.045;
 var IN_S = -0.0137;
 var OUT_S = -5e-3;
 var WALLETS_TTL = 6 * 36e5;
+function propre(env) {
+  const o = Object.create(env);
+  for (const k of ["TELEGRAM_TOKEN", "WEBHOOK_SECRET", "TV_SECRET", "HL_AGENT_KEY", "HL_ACCOUNT", "BYBIT_KEY", "BYBIT_SECRET"])
+    if (typeof env[k] === "string") o[k] = env[k].trim();
+  return o;
+}
 var worker_default = {
   async fetch(req, env, ctx) {
+    env = propre(env);
     const url = new URL(req.url);
     if (url.pathname === "/setup") return setup(url, env);
     if (url.pathname === "/tradingview" && req.method === "POST") {
@@ -3646,6 +3653,7 @@ var worker_default = {
     return new Response("Valo Bot en ligne.");
   },
   async scheduled(ev, env, ctx) {
+    env = propre(env);
     ctx.waitUntil(tick(env).catch((e) => console.log("tick", e.stack)));
   }
 };

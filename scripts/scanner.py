@@ -310,7 +310,7 @@ def paires_actives():
 
 
 def main():
-    token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    token, chat = (os.environ.get("TELEGRAM_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     test = "--test" in sys.argv
     etat = json.load(open(ETAT)) if os.path.exists(ETAT) else {}
     now = time.time()

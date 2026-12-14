@@ -19,8 +19,16 @@ const OI_MIN = 5e6;          // perps de plus de 5 M$ d'open interest pour les a
 const IN_L = 0.0685, OUT_L = 0.045, IN_S = -0.0137, OUT_S = -0.005;
 const WALLETS_TTL = 6 * 3600e3; // relire la liste des traders toutes les 6 h
 
+function propre(env) {
+  const o = Object.create(env);
+  for (const k of ['TELEGRAM_TOKEN', 'WEBHOOK_SECRET', 'TV_SECRET', 'HL_AGENT_KEY', 'HL_ACCOUNT', 'BYBIT_KEY', 'BYBIT_SECRET'])
+    if (typeof env[k] === 'string') o[k] = env[k].trim();
+  return o;
+}
+
 export default {
   async fetch(req, env, ctx) {
+    env = propre(env);
     const url = new URL(req.url);
     if (url.pathname === '/setup') return setup(url, env);
     if (url.pathname === '/tradingview' && req.method === 'POST') {
@@ -39,6 +47,7 @@ export default {
     return new Response('Valo Bot en ligne.');
   },
   async scheduled(ev, env, ctx) {
+    env = propre(env);
     ctx.waitUntil(tick(env).catch(e => console.log('tick', e.stack)));
   },
 };
