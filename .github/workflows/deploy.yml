@@ -48,6 +48,20 @@ jobs:
           fi
           [ -z "$id" ] || [ "$id" = "null" ] && { echo "Impossible de créer le stockage KV : vérifie les droits du jeton Cloudflare."; exit 1; }
           sed -i "s/__KV_ID__/$id/" wrangler.toml
+      - name: Adresse workers.dev (création si besoin)
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          sub=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API" | jq -r '.result.subdomain // empty')
+          if [ -z "$sub" ]; then
+            for nom in valobot-karlgabriel valobot-kga "valobot-$RANDOM$RANDOM"; do
+              r=$(curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d "{\"subdomain\":\"$nom\"}" "$API")
+              if [ "$(echo "$r" | jq -r '.success')" = "true" ]; then sub=$nom; echo "Adresse créée : $nom.workers.dev"; break; fi
+              echo "$nom indisponible : $(echo "$r" | jq -c '.errors')"
+            done
+          fi
+          [ -z "$sub" ] && { echo "Impossible de créer l'adresse workers.dev."; exit 1; }
+          echo "Adresse workers.dev : $sub"
       - name: Déployer
         if: steps.check.outputs.ok == 'true'
         run: npx --yes wrangler@4 deploy
