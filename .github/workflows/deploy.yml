@@ -77,7 +77,10 @@ jobs:
           sub=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain')
           url="https://valo-bot.$sub.workers.dev"
           echo "Adresse du bot : $url"
-          sleep 5
-          curl -s "$url/setup?key=$WEBHOOK_SECRET"
-          echo
+          for i in $(seq 1 30); do
+            r=$(curl -s --max-time 20 "$url/setup?key=$WEBHOOK_SECRET") && [ -n "$r" ] && break
+            echo "Adresse pas encore active, nouvel essai dans 20 s ($i/30)"; sleep 20
+          done
+          [ -z "$r" ] && { echo "L'adresse ne répond pas encore : relance ce workflow dans 10 minutes."; exit 1; }
+          echo "$r"
           echo "C'est prêt : envoie /start à ton bot dans Telegram."
