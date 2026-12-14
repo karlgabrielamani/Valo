@@ -3621,6 +3621,11 @@ var IN_L = 0.0685;
 var OUT_L = 0.045;
 var IN_S = -0.0137;
 var OUT_S = -5e-3;
+var X_OI_MIN = 2e7;
+var X_IN_L = 0.25;
+var X_OUT_L = 0.15;
+var X_IN_S = -0.1;
+var X_OUT_S = -0.05;
 var WALLETS_TTL = 6 * 36e5;
 function propre(env) {
   const o = Object.create(env);
@@ -3733,6 +3738,7 @@ function topText(snap, n = 10) {
 async function funding(s) {
   const [meta, ctx] = await hl({ type: "metaAndAssetCtxs" });
   const prev = s.crowd || {}, now = {}, vals = {}, enter = [];
+  const xprev = s.xcrowd || {}, xnow = {};
   meta.universe.forEach((u, i) => {
     if (u.isDelisted) return;
     const c = ctx[i], coin = u.name, mk = +c.markPx, oi = +c.openInterest * mk, d = +c.funding * 2400;
@@ -3742,12 +3748,20 @@ async function funding(s) {
     let st = null;
     if (d >= IN_L || was === "L" && d >= OUT_L) st = "L";
     else if (d <= IN_S || was === "S" && d <= OUT_S) st = "S";
-    if (st) {
-      now[coin] = st;
-      if (st !== was) enter.push([coin, st, d, oi]);
+    if (st) now[coin] = st;
+    const xw = xprev[coin];
+    let xs = null;
+    if (oi >= X_OI_MIN) {
+      if (d >= X_IN_L || xw === "L" && d >= X_OUT_L) xs = "L";
+      else if (d <= X_IN_S || xw === "S" && d <= X_OUT_S) xs = "S";
+    }
+    if (xs) {
+      xnow[coin] = xs;
+      if (xs !== xw) enter.push([coin, xs, d, oi]);
     }
   });
   s.crowd = now;
+  s.xcrowd = xnow;
   s.fvals = vals;
   return enter;
 }
@@ -3788,7 +3802,7 @@ async function tick(env) {
   }
   try {
     const enter = await funding(s);
-    if (enter.length) out.push("\u{1F525} <b>Financement</b>\n" + enter.slice(0, 8).map(([c, st, d, oi]) => st === "L" ? `<b>${esc2(c)}</b> : trop d'acheteurs, les longs paient ${pday(d)} <i>(OI ${usd(oi)})</i>` : `<b>${esc2(c)}</b> : trop de vendeurs, les shorts paient ${pday(d)}, risque de squeeze <i>(OI ${usd(oi)})</i>`).join("\n"));
+    if (enter.length) out.push("\u{1F525} <b>Financement extr\xEAme</b>\n" + enter.slice(0, 8).map(([c, st, d, oi]) => st === "L" ? `<b>${esc2(c)}</b> : trop d'acheteurs, les longs paient ${pday(d)} <i>(OI ${usd(oi)})</i>` : `<b>${esc2(c)}</b> : trop de vendeurs, les shorts paient ${pday(d)}, risque de squeeze <i>(OI ${usd(oi)})</i>`).join("\n"));
   } catch (e) {
     console.log("funding", e.message);
   }
@@ -3865,7 +3879,7 @@ var HELP = `<b>Valo Bot</b> : je surveille les meilleurs traders d'Hyperliquid e
 /etat : derni\xE8re lecture
 /id : ton num\xE9ro de conversation
 
-Je t'\xE9cris tout seul quand au moins ${DELTA} traders bougent dans le m\xEAme sens en 15 minutes, quand un perp devient trop charg\xE9 d'un c\xF4t\xE9, et chaque matin vers 8 h.
+Je t'\xE9cris tout seul quand au moins ${DELTA} traders bougent dans le m\xEAme sens en 15 minutes, quand le financement d'un gros perp devient extr\xEAme, et chaque matin vers 8 h.
 Ce n'est pas un conseil financier.`;
 async function rektproof(env, chat, coins) {
   if (!env.GH_TOKEN) return send(env, chat, "Il manque le secret GH_DISPATCH_TOKEN dans GitHub pour lancer l'analyse.");

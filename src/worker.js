@@ -17,6 +17,8 @@ const DELTA = 3;             // alerte si au moins 3 traders ouvrent ou ferment 
 const OI_MIN = 5e6;          // perps de plus de 5 M$ d'open interest pour les alertes de financement
 // financement en % par jour (mêmes seuils que Valo), avec une marge de sortie pour éviter les alertes en rafale
 const IN_L = 0.0685, OUT_L = 0.045, IN_S = -0.0137, OUT_S = -0.005;
+// alertes poussées : seulement les cas extrêmes (gros perps, financement très tendu)
+const X_OI_MIN = 20e6, X_IN_L = 0.25, X_OUT_L = 0.15, X_IN_S = -0.1, X_OUT_S = -0.05;
 const WALLETS_TTL = 6 * 3600e3; // relire la liste des traders toutes les 6 h
 
 function propre(env) {
@@ -119,6 +121,7 @@ function topText(snap, n = 10) {
 async function funding(s) {
   const [meta, ctx] = await hl({ type: 'metaAndAssetCtxs' });
   const prev = s.crowd || {}, now = {}, vals = {}, enter = [];
+  const xprev = s.xcrowd || {}, xnow = {};
   meta.universe.forEach((u, i) => {
     if (u.isDelisted) return;
     const c = ctx[i], coin = u.name, mk = +c.markPx, oi = +c.openInterest * mk, d = +c.funding * 2400;
@@ -128,9 +131,17 @@ async function funding(s) {
     let st = null;
     if (d >= IN_L || (was === 'L' && d >= OUT_L)) st = 'L';
     else if (d <= IN_S || (was === 'S' && d <= OUT_S)) st = 'S';
-    if (st) { now[coin] = st; if (st !== was) enter.push([coin, st, d, oi]); }
+    if (st) now[coin] = st;
+    // alerte seulement quand le cas devient extrême
+    const xw = xprev[coin];
+    let xs = null;
+    if (oi >= X_OI_MIN) {
+      if (d >= X_IN_L || (xw === 'L' && d >= X_OUT_L)) xs = 'L';
+      else if (d <= X_IN_S || (xw === 'S' && d <= X_OUT_S)) xs = 'S';
+    }
+    if (xs) { xnow[coin] = xs; if (xs !== xw) enter.push([coin, xs, d, oi]); }
   });
-  s.crowd = now; s.fvals = vals;
+  s.crowd = now; s.xcrowd = xnow; s.fvals = vals;
   return enter;
 }
 function fundingText(s) {
@@ -171,7 +182,7 @@ async function tick(env) {
 
   try {
     const enter = await funding(s);
-    if (enter.length) out.push('🔥 <b>Financement</b>\n' + enter.slice(0, 8).map(([c, st, d, oi]) =>
+    if (enter.length) out.push('🔥 <b>Financement extrême</b>\n' + enter.slice(0, 8).map(([c, st, d, oi]) =>
       st === 'L' ? `<b>${esc(c)}</b> : trop d'acheteurs, les longs paient ${pday(d)} <i>(OI ${usd(oi)})</i>`
                  : `<b>${esc(c)}</b> : trop de vendeurs, les shorts paient ${pday(d)}, risque de squeeze <i>(OI ${usd(oi)})</i>`).join('\n'));
   } catch (e) { console.log('funding', e.message); }
@@ -251,7 +262,7 @@ const HELP = `<b>Valo Bot</b> : je surveille les meilleurs traders d'Hyperliquid
 /etat : dernière lecture
 /id : ton numéro de conversation
 
-Je t'écris tout seul quand au moins ${DELTA} traders bougent dans le même sens en 15 minutes, quand un perp devient trop chargé d'un côté, et chaque matin vers 8 h.
+Je t'écris tout seul quand au moins ${DELTA} traders bougent dans le même sens en 15 minutes, quand le financement d'un gros perp devient extrême, et chaque matin vers 8 h.
 Ce n'est pas un conseil financier.`;
 
 // /rektproof [COIN ...] : lance l'analyse RektProof sur GitHub (graphiques renvoyés ici en 2-3 min)

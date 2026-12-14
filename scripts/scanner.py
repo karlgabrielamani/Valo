@@ -259,6 +259,49 @@ def fmt(v):
     return f"{v:,.0f}".replace(",", " ") if v >= 1000 else f"{v:.4g}"
 
 
+# ---------------------------------------------------------------- financement
+_CTX = {}
+
+
+def financement(coin):
+    """Financement en %/jour et open interest en $ pour un perp Hyperliquid (une seule lecture par exécution)."""
+    if not _CTX:
+        meta, ctx = post({"type": "metaAndAssetCtxs"})
+        for u, c in zip(meta["universe"], ctx):
+            try:
+                _CTX[u["name"]] = (float(c["funding"]) * 2400, float(c["openInterest"]) * float(c["markPx"]))
+            except (KeyError, TypeError, ValueError):
+                pass
+    return _CTX.get(coin)
+
+
+def ligne_financement(coin, sens=None):
+    """Ligne « financement » ajoutée sous chaque graphique de /rektproof."""
+    try:
+        f = financement(coin)
+    except Exception:
+        return ""
+    if not f:
+        return ""
+    d, oi = f
+    oi_txt = f"{oi / 1e6:.0f} M$" if oi >= 1e6 else f"{oi / 1e3:.0f} k$"
+    if d >= 0.25:
+        etat, foule = "🔥 extrême : beaucoup trop d'acheteurs", "long"
+    elif d >= 0.0685:
+        etat, foule = "trop d'acheteurs", "long"
+    elif d <= -0.1:
+        etat, foule = "🔥 extrême : beaucoup trop de vendeurs, risque de squeeze", "short"
+    elif d <= -0.0137:
+        etat, foule = "trop de vendeurs", "short"
+    else:
+        etat, foule = "équilibré", None
+    txt = f"💸 Financement {d:+.3f} %/jour ({etat}) · OI {oi_txt}"
+    if foule and sens:
+        txt += ("\n   ↳ ce setup va <b>avec</b> la foule : prudence." if sens == foule
+                else "\n   ↳ ce setup va <b>contre</b> la foule : plutôt un bon point.")
+    return txt + "\n"
+
+
 # ---------------------------------------------------------------- Telegram
 def legende(s):
     r, L = s["range"], s["sens"] == "long"
@@ -275,6 +318,7 @@ def legende(s):
             f"Entrée ≈ {fmt(s['entree'])} · Stop {fmt(s['stop'])} ({s['risque'] * 100:.1f} %)\n"
             f"Objectif : {fmt(s['cible'])} (l'autre bord du range) · gain/risque {s['rr']:.1f}\n"
             f"Tendance de fond {'haussière' if s['tendance'] == 'up' else 'baissière'}.\n"
+            f"{ligne_financement(s['coin'], s['sens'])}"
             f"<i>Détection automatique, à valider sur ton graphique. Pas un conseil financier.</i>")
 
 

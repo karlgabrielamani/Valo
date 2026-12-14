@@ -10,7 +10,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 import dessin  # noqa: E402
-from scanner import choix_paires, envoyer_photo, envoyer_texte, paires_actives, post  # noqa: E402
+from scanner import ligne_financement, choix_paires, envoyer_photo, envoyer_texte, paires_actives, post  # noqa: E402
 
 UNITES = {"12h": (12 * 3600e3, 160), "1d": (86400e3, 150)}
 MAX_PAIRES = 12
@@ -37,7 +37,7 @@ def legende(coin, iv, res):
     return (f"<b>{coin}</b> · {iv} · {'Reversal' if sc['modele'] == 'reversal' else 'Continuation'} setup · "
             f"{'🟢 LONG' if sc['sens'] == 'long' else '🔴 SHORT'}\n"
             f"Range {fmt(r['L'])} → {fmt(r['H'])} · extension 1.618 vers {fmt(res['ext'])}\n{etat}\n"
-            f"Objectif indicatif (X) : {fmt(res['cible'])}\n<i>Scénario dessiné automatiquement, pas un conseil financier.</i>")
+            f"Objectif indicatif (X) : {fmt(res['cible'])}\n{ligne_financement(coin, sc['sens'])}<i>Scénario dessiné automatiquement, pas un conseil financier.</i>")
 
 
 def main():
