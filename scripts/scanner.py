@@ -16,6 +16,7 @@ import os
 import sys
 import time
 import urllib.request
+import urllib.error
 
 HL = "https://api.hyperliquid.xyz/info"
 VOLUME_MIN = 3e6            # volume 24 h minimum en $
@@ -288,8 +289,17 @@ def envoyer_photo(token, chat, chemin, texte):
     parts.append(f"--{bound}--\r\n".encode())
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendPhoto", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={bound}"})
-    with urllib.request.urlopen(req, timeout=60) as f:
-        return json.load(f)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as f:
+            return json.load(f)
+    except urllib.error.HTTPError as e:
+        corps = e.read().decode(errors="replace")
+        print(f"Telegram refuse l'envoi ({e.code}) : {corps}")
+        if "chat not found" in corps:
+            print("=> TELEGRAM_CHAT_ID est faux : mets le numéro donné par /id dans ton bot (chiffres uniquement).")
+        elif "blocked" in corps or "initiate" in corps:
+            print("=> Envoie d'abord /start à ton bot dans Telegram.")
+        raise SystemExit(1)
 
 
 # ---------------------------------------------------------------- programme
