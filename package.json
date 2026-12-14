@@ -1,0 +1,16 @@
+{
+ "name": "valo-bot",
+ "private": true,
+ "type": "module",
+ "dependencies": {
+  "@noble/curves": "^1.9.0",
+  "@noble/hashes": "^1.8.0",
+  "@msgpack/msgpack": "^3.1.0"
+ },
+ "devDependencies": {
+  "esbuild": "^0.24.0"
+ },
+ "scripts": {
+  "build": "esbuild src/worker.js --bundle --format=esm --target=es2022 --outfile=worker.js --legal-comments=none"
+ }
+}
