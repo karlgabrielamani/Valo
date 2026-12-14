@@ -21,7 +21,7 @@ const WALLETS_TTL = 6 * 3600e3; // relire la liste des traders toutes les 6 h
 
 function propre(env) {
   const o = Object.create(env);
-  for (const k of ['TELEGRAM_TOKEN', 'WEBHOOK_SECRET', 'TV_SECRET', 'HL_AGENT_KEY', 'HL_ACCOUNT', 'BYBIT_KEY', 'BYBIT_SECRET'])
+  for (const k of ['TELEGRAM_TOKEN', 'WEBHOOK_SECRET', 'TV_SECRET', 'GH_TOKEN', 'HL_AGENT_KEY', 'HL_ACCOUNT', 'BYBIT_KEY', 'BYBIT_SECRET'])
     if (typeof env[k] === 'string') o[k] = env[k].trim();
   return o;
 }
@@ -240,6 +240,7 @@ async function onTradingView(j, env, simulation = false) {
 // ---------- commandes Telegram
 const HELP = `<b>Valo Bot</b> : je surveille les meilleurs traders d'Hyperliquid et le financement des perps.
 
+/rektproof : chercher les setups RektProof et dessiner les scénarios (ou /rektproof HYPE BTC)
 /top : qui est long ou short en ce moment
 /wallets ETH : le détail pour un token
 /funding : les perps où un camp est trop chargé
@@ -248,10 +249,22 @@ const HELP = `<b>Valo Bot</b> : je surveille les meilleurs traders d'Hyperliquid
 /simuler POPCAT buy 240 : faux signal pour tester les boutons
 /pause : couper les alertes · /reprise : les rallumer
 /etat : dernière lecture
-/id : ton numéro de conversation (pour le scanner)
+/id : ton numéro de conversation
 
 Je t'écris tout seul quand au moins ${DELTA} traders bougent dans le même sens en 15 minutes, quand un perp devient trop chargé d'un côté, et chaque matin vers 8 h.
 Ce n'est pas un conseil financier.`;
+
+// /rektproof [COIN ...] : lance l'analyse RektProof sur GitHub (graphiques renvoyés ici en 2-3 min)
+async function rektproof(env, chat, coins) {
+  if (!env.GH_TOKEN) return send(env, chat, "Il manque le secret GH_DISPATCH_TOKEN dans GitHub pour lancer l'analyse.");
+  const r = await fetch('https://api.github.com/repos/karlgabrielamani/Valo/actions/workflows/rektproof.yml/dispatches', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'valo-bot', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { coins: coins.join(' ').slice(0, 200) } }),
+  });
+  if (r.status !== 204) return send(env, chat, `GitHub refuse de lancer l'analyse (${r.status}). Vérifie le jeton GH_DISPATCH_TOKEN.`);
+  return send(env, chat, `🔎 Analyse RektProof lancée${coins.length ? ' sur ' + coins.join(', ').toUpperCase() : ' sur les paires les plus actives'}.\nLes graphiques arrivent ici dans 2 à 3 minutes.`);
+}
 
 async function onUpdate(upd, env) {
   if (upd.callback_query) return onBouton(upd.callback_query, env);
@@ -278,6 +291,7 @@ async function onUpdate(upd, env) {
       return onTradingView({ secret: env.TV_SECRET, signal: reste[0] || 'buy', indicateur: 'simulation', ticker: arg.toUpperCase() + 'USDT.P', tf: reste[1] || '240', prix: '' }, env, true);
     }
     case '/start': case '/aide': case '/help': return send(env, chat, HELP);
+    case '/rektproof': return rektproof(env, chat, [arg, ...reste].filter(Boolean));
     case '/top': return send(env, chat, topText(s.snap));
     case '/wallets': {
       if (!arg) return send(env, chat, 'Écris le token, par exemple : /wallets ETH');
@@ -318,6 +332,7 @@ async function setup(url, env) {
   if (url.searchParams.get('key') !== env.WEBHOOK_SECRET) return new Response('Clé incorrecte.', { status: 403 });
   const hook = await tg(env, 'setWebhook', { url: url.origin + '/telegram', secret_token: env.WEBHOOK_SECRET, allowed_updates: ['message', 'callback_query'] });
   await tg(env, 'setMyCommands', { commands: [
+    { command: 'rektproof', description: 'Setups RektProof + scénarios, ex. /rektproof HYPE' },
     { command: 'top', description: 'Qui est long ou short en ce moment' },
     { command: 'wallets', description: 'Détail pour un token, ex. /wallets ETH' },
     { command: 'funding', description: 'Perps où un camp est trop chargé' },

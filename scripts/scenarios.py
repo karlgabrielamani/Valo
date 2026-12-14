@@ -10,7 +10,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 import dessin  # noqa: E402
-from scanner import envoyer_photo, paires_actives, post  # noqa: E402
+from scanner import choix_paires, envoyer_photo, envoyer_texte, paires_actives, post  # noqa: E402
 
 UNITES = {"12h": (12 * 3600e3, 160), "1d": (86400e3, 150)}
 MAX_PAIRES = 12
@@ -44,8 +44,10 @@ def main():
     token, chat = (os.environ.get("TELEGRAM_TOKEN") or "").strip(), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     test = "--test" in sys.argv
     etat = json.load(open(ETAT)) if os.path.exists(ETAT) else {}
+    toujours = bool(os.environ.get("A_LA_DEMANDE"))
+    paires = choix_paires(paires_actives()[:MAX_PAIRES])
     n = 0
-    for coin in paires_actives()[:MAX_PAIRES]:
+    for coin in paires:
         for iv in UNITES:
             try:
                 cs = bougies(coin, iv)
@@ -59,7 +61,7 @@ def main():
                 continue
             sc = dessin.analyser_scenario(cs, r)
             cle = f"{coin}|{iv}|{r['L']:.6g}|{r['H']:.6g}|{sc['dev_bas']}|{sc['dev_haut']}"
-            if etat.get(f"{coin}|{iv}") == cle:
+            if etat.get(f"{coin}|{iv}") == cle and not toujours:
                 continue                                  # rien de nouveau depuis le dernier dessin
             chemin = f"scenario_{coin}_{iv}.png"
             res = dessin.dessiner(coin, cs, iv, chemin, r, sc)
@@ -70,6 +72,8 @@ def main():
                 etat[f"{coin}|{iv}"] = cle
             time.sleep(0.3)
     print(f"{n} dessin(s).")
+    if toujours and token and chat and not test:
+        envoyer_texte(token, chat, f"✏️ Scénarios dessinés (12h/1d) : {n}." + ("" if n else "\nAucun range net sur ces paires."))
     if not test:
         json.dump(etat, open(ETAT, "w"), indent=1)
 

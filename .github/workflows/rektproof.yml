@@ -1,0 +1,36 @@
+name: RektProof à la demande
+
+# Lancé uniquement par la commande /rektproof du bot Telegram (ou à la main ici).
+on:
+  workflow_dispatch:
+    inputs:
+      coins:
+        description: "Paires (ex. HYPE BTC). Vide = les paires les plus actives"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: valo-rektproof
+  cancel-in-progress: false
+
+jobs:
+  rektproof:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      COINS: ${{ inputs.coins }}
+      A_LA_DEMANDE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib
+      - name: Setups prêts
+        run: python scripts/scanner.py
+      - name: Scénarios dessinés
+        run: python scripts/scenarios.py

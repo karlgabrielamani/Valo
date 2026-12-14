@@ -19,6 +19,7 @@ jobs:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
       TV_SECRET: ${{ secrets.TV_SECRET }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -71,6 +72,7 @@ jobs:
           printf '%s' "$TELEGRAM_TOKEN" | npx --yes wrangler@4 secret put TELEGRAM_TOKEN
           printf '%s' "$WEBHOOK_SECRET" | npx --yes wrangler@4 secret put WEBHOOK_SECRET
           if [ -n "$TV_SECRET" ]; then printf '%s' "$TV_SECRET" | npx --yes wrangler@4 secret put TV_SECRET; fi
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then printf '%s' "$GH_DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GH_TOKEN; fi
       - name: Brancher Telegram
         if: steps.check.outputs.ok == 'true'
         run: |

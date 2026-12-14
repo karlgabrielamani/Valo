@@ -303,6 +303,32 @@ def envoyer_photo(token, chat, chemin, texte):
 
 
 # ---------------------------------------------------------------- programme
+def envoyer_texte(token, chat, texte):
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                 data=json.dumps({"chat_id": chat, "text": texte, "parse_mode": "HTML"}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as f:
+        return json.load(f)
+
+
+def choix_paires(liste):
+    """Paires demandées avec /rektproof COIN (variable COINS), sinon la liste par défaut."""
+    demande = [c.strip() for c in (os.environ.get("COINS") or "").replace(",", " ").split() if c.strip()]
+    if not demande:
+        return liste
+    meta, _ = post({"type": "metaAndAssetCtxs"})
+    noms = {u["name"].upper(): u["name"] for u in meta["universe"]}
+    out = []
+    for c in demande:
+        c = c.upper().replace("USDT", "").replace(".P", "").replace("PERP", "")
+        n = noms.get(c) or noms.get("K" + c) or noms.get(c.replace("1000", "K"))
+        if n:
+            out.append(n)
+        else:
+            print(c, ": inconnu sur Hyperliquid")
+    return out
+
+
 def paires_actives():
     meta, ctx = post({"type": "metaAndAssetCtxs"})
     out = [(float(c.get("dayNtlVlm") or 0), u["name"]) for u, c in zip(meta["universe"], ctx) if not u.get("isDelisted")]
@@ -315,7 +341,8 @@ def main():
     etat = json.load(open(ETAT)) if os.path.exists(ETAT) else {}
     now = time.time()
     etat = {k: v for k, v in etat.items() if now - v < 10 * 86400}
-    paires = paires_actives()
+    toujours = bool(os.environ.get("A_LA_DEMANDE"))       # /rektproof : on montre tout, même déjà envoyé
+    paires = choix_paires(paires_actives())
     print(f"{len(paires)} paires actives : {', '.join(paires)}")
     n = 0
     for coin in paires:
@@ -330,7 +357,7 @@ def main():
             if s["etat"] not in ETATS_ENVOYES:
                 continue
             cle = f"{coin}|{s['sens']}|{s['range']['L']:.6g}|{s['range']['H']:.6g}|{s['ext']:.6g}|{s['etat']}"
-            if cle in etat:
+            if cle in etat and not toujours:
                 continue                     # chaque étape d'un setup n'est envoyée qu'une fois
             n += 1
             chemin = f"setup_{coin}_{s['sens']}.png"
@@ -341,6 +368,9 @@ def main():
                 etat[cle] = now
         time.sleep(0.3)
     print(f"{n} nouveau(x) setup(s).")
+    if toujours and token and chat and not test:
+        envoyer_texte(token, chat, f"🔎 Setups prêts (zone de retest, 4h/1h) : {n} trouvé(s) sur {len(paires)} paire(s)."
+                      + ("" if n else "\nAucun setup à l'entrée pour le moment."))
     if not test:
         json.dump(etat, open(ETAT, "w"), indent=1)
 
