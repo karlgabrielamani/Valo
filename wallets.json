@@ -1,7 +1,7 @@
 {
- "date": "2026-12-21",
- "classement": 48398,
- "candidats": 929,
+ "date": "2026-12-22",
+ "classement": 48448,
+ "candidats": 840,
  "criteres": {
   "compte": [
    250000,
@@ -17,249 +17,249 @@
  },
  "wallets": [
   {
-   "a": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-   "compte": 36700874,
-   "gain_mois": 25714275,
-   "rendement_mois": 0.6592,
-   "rendement_total": 3.1138
-  },
-  {
    "a": "0x856c35038594767646266bc7fd68dc26480e910d",
-   "compte": 58526497,
-   "gain_mois": 15693276,
-   "rendement_mois": 0.2532,
-   "rendement_total": 0.709
-  },
-  {
-   "a": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
-   "compte": 12954709,
-   "gain_mois": 13011038,
-   "rendement_mois": 0.9243,
-   "rendement_total": 3.4663
+   "compte": 58122703,
+   "gain_mois": 14462452,
+   "rendement_mois": 0.2682,
+   "rendement_total": 0.7041
   },
   {
    "a": "0x519c721de735f7c9e6146d167852e60d60496a47",
-   "compte": 29366845,
-   "gain_mois": 11497185,
-   "rendement_mois": 0.6434,
-   "rendement_total": 0.9484
-  },
-  {
-   "a": "0x45d26f28196d226497130c4bac709d808fed4029",
-   "compte": 48247706,
-   "gain_mois": 11373588,
-   "rendement_mois": 0.2046,
-   "rendement_total": 2.4525
-  },
-  {
-   "a": "0xc8b527864ef2ad6dc49de7e99943a3a76ad48891",
-   "compte": 24747552,
-   "gain_mois": 10270204,
-   "rendement_mois": 0.7094,
-   "rendement_total": 0.6554
+   "compte": 27773841,
+   "gain_mois": 9627905,
+   "rendement_mois": 0.5306,
+   "rendement_total": 0.8802
   },
   {
    "a": "0x9a80d88c21be60e870d07d852390e92d09223cf2",
-   "compte": 27358746,
-   "gain_mois": 9532895,
-   "rendement_mois": 0.5348,
-   "rendement_total": 0.0936
+   "compte": 26634082,
+   "gain_mois": 8503087,
+   "rendement_mois": 0.469,
+   "rendement_total": 0.084
   },
   {
-   "a": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
-   "compte": 18950691,
-   "gain_mois": 8296697,
-   "rendement_mois": 0.4436,
-   "rendement_total": 2.3063
+   "a": "0xc8b527864ef2ad6dc49de7e99943a3a76ad48891",
+   "compte": 22449795,
+   "gain_mois": 8366692,
+   "rendement_mois": 0.5941,
+   "rendement_total": 0.5158
   },
   {
    "a": "0xb695651daa495f59dd2725c6fe98322d8b51a92d",
-   "compte": 16318453,
-   "gain_mois": 7052377,
-   "rendement_mois": 0.2154,
-   "rendement_total": 1.0959
+   "compte": 16731131,
+   "gain_mois": 8301160,
+   "rendement_mois": 0.3204,
+   "rendement_total": 1.1046
   },
   {
-   "a": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
-   "compte": 38456136,
-   "gain_mois": 5573714,
-   "rendement_mois": 0.1252,
-   "rendement_total": 0.7915
+   "a": "0xe657c2b5c2c985f40d1dda3bab6b10220cf3f300",
+   "compte": 9088714,
+   "gain_mois": 7225215,
+   "rendement_mois": 1.8229,
+   "rendement_total": 1.0183
   },
   {
    "a": "0xe867fbdad3291530e41530301ecb77693850c78e",
-   "compte": 73387535,
-   "gain_mois": 5245097,
-   "rendement_mois": 0.077,
-   "rendement_total": 2.1115
+   "compte": 73257745,
+   "gain_mois": 5630884,
+   "rendement_mois": 0.0833,
+   "rendement_total": 2.106
   },
   {
-   "a": "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05",
-   "compte": 26109206,
-   "gain_mois": 4886012,
-   "rendement_mois": 0.5814,
-   "rendement_total": 2.9203
-  },
-  {
-   "a": "0x6df99d59cdada18ade521e05edd5e6a2ec91b734",
-   "compte": 4967364,
-   "gain_mois": 4679170,
-   "rendement_mois": 1.2066,
-   "rendement_total": 0.6464
-  },
-  {
-   "a": "0xaeaab54bbf65bfd6efed7d2eb68372298e3c2416",
-   "compte": 17102708,
-   "gain_mois": 4590602,
-   "rendement_mois": 0.2013,
-   "rendement_total": 0.8839
+   "a": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
+   "compte": 34481440,
+   "gain_mois": 5188863,
+   "rendement_mois": 0.1169,
+   "rendement_total": 0.7819
   },
   {
    "a": "0xbdfa4f4492dd7b7cf211209c4791af8d52bf5c50",
-   "compte": 62371915,
-   "gain_mois": 4499677,
-   "rendement_mois": 0.0588,
-   "rendement_total": 3.3144
+   "compte": 62410772,
+   "gain_mois": 4589596,
+   "rendement_mois": 0.06,
+   "rendement_total": 3.3157
   },
   {
    "a": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
-   "compte": 13084788,
-   "gain_mois": 4406644,
-   "rendement_mois": 0.836,
-   "rendement_total": 7.7109
+   "compte": 13751437,
+   "gain_mois": 4543327,
+   "rendement_mois": 0.783,
+   "rendement_total": 7.9321
   },
   {
-   "a": "0x8e096995c3e4a3f0bc5b3ea1cba94de2aa4d70c9",
-   "compte": 4453982,
-   "gain_mois": 3864782,
-   "rendement_mois": 0.5092,
-   "rendement_total": 15.6495
+   "a": "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca",
+   "compte": 18741720,
+   "gain_mois": 4241722,
+   "rendement_mois": 0.2925,
+   "rendement_total": 0.2925
   },
   {
    "a": "0xaf0fdd39e5d92499b0ed9f68693da99c0ec1e92e",
-   "compte": 21483390,
-   "gain_mois": 3825341,
-   "rendement_mois": 0.2032,
-   "rendement_total": 4.0825
+   "compte": 21140259,
+   "gain_mois": 4045217,
+   "rendement_mois": 0.2215,
+   "rendement_total": 4.027
+  },
+  {
+   "a": "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05",
+   "compte": 25496188,
+   "gain_mois": 3950651,
+   "rendement_mois": 0.4421,
+   "rendement_total": 2.8963
+  },
+  {
+   "a": "0x97f8219e401f07752a60ddb0a75efda96d1389d9",
+   "compte": 10993089,
+   "gain_mois": 3934907,
+   "rendement_mois": 0.4683,
+   "rendement_total": 0.2525
   },
   {
    "a": "0x03b9a189e2480d1e4c3007080b29f362282130fa",
-   "compte": 51496603,
-   "gain_mois": 3668768,
-   "rendement_mois": 0.0691,
-   "rendement_total": 10.0436
-  },
-  {
-   "a": "0x152e41f0b83e6cad4b5dc730c1d6279b7d67c9dc",
-   "compte": 9567536,
-   "gain_mois": 3664356,
-   "rendement_mois": 0.6207,
-   "rendement_total": 2.0691
-  },
-  {
-   "a": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
-   "compte": 8099674,
-   "gain_mois": 3610628,
-   "rendement_mois": 0.9827,
-   "rendement_total": 4.6769
-  },
-  {
-   "a": "0xf64c86a778b4a398a0e08565e2a77c91c88ce895",
-   "compte": 7168637,
-   "gain_mois": 3491469,
-   "rendement_mois": 0.7003,
-   "rendement_total": 0.5026
-  },
-  {
-   "a": "0x007d76eec0ba411ce873a8819df50dd443d967a0",
-   "compte": 15016561,
-   "gain_mois": 3423583,
-   "rendement_mois": 1.8377,
-   "rendement_total": 0.1132
+   "compte": 51591902,
+   "gain_mois": 3905912,
+   "rendement_mois": 0.0737,
+   "rendement_total": 10.0569
   },
   {
    "a": "0x8f3c142fb2126d855ad1ef6c13376c7a687d33a6",
-   "compte": 16258072,
-   "gain_mois": 3397623,
-   "rendement_mois": 1.0705,
-   "rendement_total": 4.0765
+   "compte": 16256941,
+   "gain_mois": 3549043,
+   "rendement_mois": 1.2375,
+   "rendement_total": 3.9648
   },
   {
-   "a": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
-   "compte": 46377572,
-   "gain_mois": 3394898,
-   "rendement_mois": 0.079,
-   "rendement_total": 17.0456
+   "a": "0x152e41f0b83e6cad4b5dc730c1d6279b7d67c9dc",
+   "compte": 9385669,
+   "gain_mois": 3527470,
+   "rendement_mois": 0.6021,
+   "rendement_total": 2.0507
   },
   {
-   "a": "0x4ba3979955f52158c0e4e3378b18985475182ce2",
-   "compte": 26539371,
-   "gain_mois": 3210400,
-   "rendement_mois": 0.1219,
-   "rendement_total": 7.9183
-  },
-  {
-   "a": "0x113889a5fb399abc6a2ae1d484c08ceabe677a9f",
-   "compte": 6387093,
-   "gain_mois": 3011022,
-   "rendement_mois": 0.2902,
-   "rendement_total": 0.3505
+   "a": "0x13c50dcdee4bbcba71baf578b345cdd35c7928be",
+   "compte": 37127529,
+   "gain_mois": 2875741,
+   "rendement_mois": 0.0839,
+   "rendement_total": 63.2612
   },
   {
    "a": "0x9321d8117e73b0c79035f0e87debcfd8dbb1d75a",
-   "compte": 9045236,
-   "gain_mois": 2966440,
-   "rendement_mois": 0.488,
-   "rendement_total": 1.8748
+   "compte": 8950656,
+   "gain_mois": 2823608,
+   "rendement_mois": 0.4608,
+   "rendement_total": 1.8483
   },
   {
    "a": "0x5f94a51948d2376ad34a6fadfa2544e651b74b96",
-   "compte": 7411704,
-   "gain_mois": 2851443,
-   "rendement_mois": 0.6253,
-   "rendement_total": 3.455
+   "compte": 7435834,
+   "gain_mois": 2811311,
+   "rendement_mois": 0.6079,
+   "rendement_total": 3.46
+  },
+  {
+   "a": "0x0ddf9bae2af4b874b96d287a5ad42eb47138a902",
+   "compte": 28219972,
+   "gain_mois": 2744603,
+   "rendement_mois": 0.1056,
+   "rendement_total": 0.6853
   },
   {
    "a": "0xd6478c32d21262416a4b3b992016f8866e110a6b",
-   "compte": 8041215,
-   "gain_mois": 2701217,
-   "rendement_mois": 0.2701,
-   "rendement_total": 0.2701
+   "compte": 8041790,
+   "gain_mois": 2701792,
+   "rendement_mois": 0.2702,
+   "rendement_total": 0.2702
   },
   {
-   "a": "0xfb1898bb5955fdd11704e397104c6a0e0725eb17",
-   "compte": 3102029,
-   "gain_mois": 2578323,
-   "rendement_mois": 0.7714,
-   "rendement_total": 1.9039
+   "a": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+   "compte": 46142261,
+   "gain_mois": 2653215,
+   "rendement_mois": 0.061,
+   "rendement_total": 16.9802
   },
   {
    "a": "0x1116b5fcc070945062e8879841c29807db373d0d",
-   "compte": 5092206,
-   "gain_mois": 2564959,
-   "rendement_mois": 0.2256,
-   "rendement_total": 0.4594
+   "compte": 5220240,
+   "gain_mois": 2651753,
+   "rendement_mois": 0.2324,
+   "rendement_total": 0.4728
   },
   {
    "a": "0x7f60e5f637b0fe036d86306449dc476531e02cc5",
    "compte": 1126975,
-   "gain_mois": 2558525,
-   "rendement_mois": 1.4073,
+   "gain_mois": 2603828,
+   "rendement_mois": 1.4688,
    "rendement_total": 1.288
   },
   {
    "a": "0xf605cd3adabbc3110bc3efb85ebe7be57590a527",
-   "compte": 33123852,
-   "gain_mois": 2554710,
-   "rendement_mois": 0.0822,
-   "rendement_total": 0.2774
+   "compte": 33127344,
+   "gain_mois": 2426181,
+   "rendement_mois": 0.0778,
+   "rendement_total": 0.2775
   },
   {
-   "a": "0x13c50dcdee4bbcba71baf578b345cdd35c7928be",
-   "compte": 37109116,
-   "gain_mois": 2498412,
-   "rendement_mois": 0.0722,
-   "rendement_total": 63.2455
+   "a": "0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0",
+   "compte": 3753321,
+   "gain_mois": 2219564,
+   "rendement_mois": 1.4471,
+   "rendement_total": 0.7944
+  },
+  {
+   "a": "0xa9ff08af55b24bb5d064d776a078e8a292b8dfe2",
+   "compte": 23468937,
+   "gain_mois": 2188892,
+   "rendement_mois": 0.1029,
+   "rendement_total": 0.1891
+  },
+  {
+   "a": "0x007c20e5c339015c924735cf76cb092bc5d9bacc",
+   "compte": 2168157,
+   "gain_mois": 2106551,
+   "rendement_mois": 0.326,
+   "rendement_total": 0.4589
+  },
+  {
+   "a": "0xf64c86a778b4a398a0e08565e2a77c91c88ce895",
+   "compte": 5826252,
+   "gain_mois": 1935891,
+   "rendement_mois": 0.4023,
+   "rendement_total": 0.2033
+  },
+  {
+   "a": "0xbcd420d13362532756c968f663f96ba95e240dd2",
+   "compte": 2880197,
+   "gain_mois": 1918459,
+   "rendement_mois": 1.3125,
+   "rendement_total": 0.7774
+  },
+  {
+   "a": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
+   "compte": 9160685,
+   "gain_mois": 1885106,
+   "rendement_mois": 0.2587,
+   "rendement_total": 1.1734
+  },
+  {
+   "a": "0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
+   "compte": 11075598,
+   "gain_mois": 1875655,
+   "rendement_mois": 0.1956,
+   "rendement_total": 1.0958
+  },
+  {
+   "a": "0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0",
+   "compte": 1329379,
+   "gain_mois": 1799331,
+   "rendement_mois": 1.0043,
+   "rendement_total": 7.4402
+  },
+  {
+   "a": "0xa445a0a15b1d50fa0c4bfe6796d9447e0da5329d",
+   "compte": 10194979,
+   "gain_mois": 1776750,
+   "rendement_mois": 0.1886,
+   "rendement_total": 0.4992
   }
  ]
 }
